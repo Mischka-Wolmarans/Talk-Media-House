@@ -1,6 +1,6 @@
 /**
  * =========================================================
- * The Cutting Edge Carpenters
+ * Talk Media House
  * Main JavaScript
  * =========================================================
  */
@@ -289,85 +289,4 @@ document.addEventListener("DOMContentLoaded", () => {
     year.textContent = String(new Date().getFullYear());
   }
 
-  /*=======================================================
-      AOS Animations
-    =======================================================*/
-
-  if (typeof AOS !== "undefined") {
-    AOS.init({
-      duration: 700,
-      once: true,
-      easing: "ease-out",
-      offset: 40,
-      disable: prefersReducedMotion.matches,
-    });
-  }
-
-  /*=======================================================
-    Testimonials Slider
-    =======================================================*/
-
-  const testimonialsSlider = document.querySelector(".testimonials-slider");
-
-  if (testimonialsSlider && typeof Swiper !== "undefined") {
-    const currentCounter = document.querySelector(".testimonial-current");
-
-    const totalCounter = document.querySelector(".testimonial-total");
-
-    const formatSlideNumber = (number) => String(number).padStart(2, "0");
-
-    const updateCounter = (swiper) => {
-      if (currentCounter) {
-        currentCounter.textContent = formatSlideNumber(swiper.realIndex + 1);
-      }
-
-      if (totalCounter) {
-        totalCounter.textContent = formatSlideNumber(swiper.slides.length);
-      }
-    };
-
-    new Swiper(testimonialsSlider, {
-      slidesPerView: 1,
-      slidesPerGroup: 1,
-
-      spaceBetween: 24,
-
-      speed: prefersReducedMotion.matches ? 0 : 550,
-
-      loop: false,
-      rewind: false,
-
-      autoHeight: true,
-
-      watchOverflow: true,
-
-      grabCursor: true,
-
-      keyboard: {
-        enabled: true,
-        onlyInViewport: true,
-      },
-
-      navigation: {
-        nextEl: ".testimonial-button-next",
-        prevEl: ".testimonial-button-prev",
-      },
-
-      a11y: {
-        enabled: true,
-        prevSlideMessage: "Previous testimonial",
-        nextSlideMessage: "Next testimonial",
-      },
-
-      on: {
-        init(swiper) {
-          updateCounter(swiper);
-        },
-
-        slideChange(swiper) {
-          updateCounter(swiper);
-        },
-      },
-    });
-  }
 });
